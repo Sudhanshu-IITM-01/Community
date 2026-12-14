@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Award, ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Award, ExternalLink, Sparkles } from 'lucide-react';
 import { SEED_ACHIEVEMENTS } from '../data/seedData';
 import { AchievementItem } from '../types';
 import { Badge } from '../components/Badge';
@@ -17,6 +18,14 @@ export function AchievementsPage() {
       <PageHeader
         title="Achievements"
         subtitle="Celebrating wins, research talks, and hackathon milestones."
+        action={
+          <Link to="/showcase">
+            <Button variant="outline" size="sm">
+              <Sparkles className="h-4 w-4 text-[var(--accent)]" />
+              3D Prism Showcase ↗
+            </Button>
+          </Link>
+        }
       />
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
