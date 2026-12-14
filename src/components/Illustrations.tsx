@@ -95,7 +95,7 @@ export function CampusCollaborationIllustration() {
       <div className="relative mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[11px] text-stone-400">
         <span>Peer Study · Hackathons · Research</span>
         <Link
-          to="/showcase"
+          to="/"
           className="inline-flex items-center gap-1 font-semibold text-amber-300 hover:text-amber-200"
         >
           <Sparkles className="h-3 w-3" />

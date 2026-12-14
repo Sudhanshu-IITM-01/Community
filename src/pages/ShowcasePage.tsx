@@ -132,7 +132,7 @@ export function ShowcasePage() {
         monoFamily='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
       />
 
-      <Footer />
+      <Footer className="mt-0" />
     </div>
   );
 }

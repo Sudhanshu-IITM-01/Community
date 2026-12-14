@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   Award,
   Briefcase,
@@ -64,10 +64,11 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col justify-between p-4">
       <div className="space-y-5">
-        {/* Brand mark */}
+        {/* Brand mark — opens 3D Prism Landing Page */}
         <NavLink
-          to="/hub"
+          to="/"
           onClick={onNavigate}
+          title="Open 3D Prism Landing Page"
           className="flex items-center gap-3 rounded-xl px-2 py-1.5 transition hover:bg-[var(--bg-muted)]/60"
         >
           <span
@@ -163,7 +164,7 @@ export function Navbar() {
           {/* Left: Mobile Logo or Desktop Current Route Breadcrumb */}
           <div className="flex min-w-0 items-center gap-3">
             <NavLink
-              to="/hub"
+              to="/"
               className="flex items-center gap-2 md:hidden"
               onClick={() => setMobileOpen(false)}
             >
@@ -179,7 +180,12 @@ export function Navbar() {
             </NavLink>
 
             <div className="hidden md:flex items-center gap-2 text-xs">
-              <span className="font-medium text-[var(--text-muted)]">Hub</span>
+              <Link
+                to="/"
+                className="font-medium text-[var(--text-muted)] transition hover:text-[var(--accent)]"
+              >
+                3D Landing
+              </Link>
               <span className="text-[var(--text-muted)]">/</span>
               <span className="font-semibold text-[var(--text-primary)]">
                 {currentTab?.label || 'Overview'}
