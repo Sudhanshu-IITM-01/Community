@@ -39,7 +39,7 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', to: '/hub', icon: Home, group: 'Community' },
+  { label: 'Home', to: '/', icon: Home, group: 'Community' },
   { label: 'Our Groups', to: '/groups', icon: Users, group: 'Community' },
   { label: 'Documents', to: '/documents', icon: FileText, group: 'Academics & Prep' },
   { label: 'Events', to: '/events', icon: Calendar, group: 'Community' },
@@ -101,6 +101,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
                     <NavLink
                       key={item.to}
                       to={item.to}
+                      end={item.to === '/'}
                       onClick={onNavigate}
                       className={({ isActive }) =>
                         `flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium transition-all ${
@@ -184,11 +185,11 @@ export function Navbar() {
                 to="/"
                 className="font-medium text-[var(--text-muted)] transition hover:text-[var(--accent)]"
               >
-                3D Landing
+                Home
               </Link>
               <span className="text-[var(--text-muted)]">/</span>
               <span className="font-semibold text-[var(--text-primary)]">
-                {currentTab?.label || 'Overview'}
+                {currentTab?.label || 'Community Hub'}
               </span>
               <span className="ml-2 hidden lg:inline-flex items-center rounded-full border border-[var(--border-color)] bg-[var(--bg-secondary)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-muted)]">
                 Unofficial Student Portal
@@ -337,6 +338,7 @@ export function Navbar() {
                   <NavLink
                     key={item.to}
                     to={item.to}
+                    end={item.to === '/'}
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
                       `flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition ${

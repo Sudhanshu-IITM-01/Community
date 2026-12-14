@@ -14,21 +14,20 @@ import { OurAbstractPage } from './pages/OurAbstractPage';
 import { OurGroupsPage } from './pages/OurGroupsPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { QnaPage } from './pages/QnaPage';
-import { ShowcasePage } from './pages/ShowcasePage';
 
 export function App() {
   return (
     <AppProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<ShowcasePage />} />
-          <Route path="/showcase" element={<ShowcasePage />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/hub" element={<Navigate to="/" replace />} />
+          <Route path="/showcase" element={<Navigate to="/" replace />} />
           <Route
             path="*"
             element={
               <Layout>
                 <Routes>
-                  <Route path="/hub" element={<HomePage />} />
                   <Route path="/groups" element={<OurGroupsPage />} />
                   <Route path="/documents" element={<DocumentsPage />} />
                   <Route path="/events" element={<EventsPage />} />
