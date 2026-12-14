@@ -19,7 +19,6 @@ import {
   Palette,
   ScrollText,
   Shield,
-  Sparkles,
   Sun,
   Trophy,
   User,
@@ -120,19 +119,6 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           ))}
         </nav>
       </div>
-
-      {/* Subtle 3D Landing Promo Link */}
-      <NavLink
-        to="/"
-        onClick={onNavigate}
-        className="mt-6 flex items-center justify-between rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--accent)]/40 hover:bg-[var(--bg-card-hover)]"
-      >
-        <span className="flex items-center gap-2">
-          <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
-          3D Landing Page
-        </span>
-        <span className="text-[11px] text-[var(--text-muted)]">↗</span>
-      </NavLink>
     </div>
   );
 }
